@@ -18,7 +18,7 @@ const Register = () => {
     e.preventDefault();
     
     try {
-      const response = await fetch('http://localhost:3001/api/auth/register', {
+      const response = await fetch('http://44.203.246.62:3001/api/todo', {
         method: "POST",
         headers: {
           'Content-Type': 'application/json',

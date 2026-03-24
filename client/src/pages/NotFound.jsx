@@ -1,5 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+// 1. استيراد الرابط من الملف اللي عملناه
+import { API_BASE_URL } from '../config'; 
+
+// 2. داخل الدالة (fetch)
+const res = await fetch(`${API_BASE_URL}/todo`, {
+  method: "GET", // أو POST حسب الصفحة
+  headers: { 
+    'Authorization': `Bearer ${token}`, // مهم جداً عشان الـ Login
+    'Content-Type': 'application/json'
+  }
+});
 
 const NotFound = () => (
   <div style={{ textAlign: 'center', padding: '100px', backgroundColor: '#0f172a', minHeight: '100vh', color: 'white' }}>

@@ -1,6 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+// 1. استيراد الرابط من الملف اللي عملناه
+import { API_BASE_URL } from '../config'; 
+
+// 2. داخل الدالة (fetch)
+const res = await fetch(`${API_BASE_URL}/todo`, {
+  method: "GET", // أو POST حسب الصفحة
+  headers: { 
+    'Authorization': `Bearer ${token}`, // مهم جداً عشان الـ Login
+    'Content-Type': 'application/json'
+  }
+});
 
 const Profile = () => {
     const navigate = useNavigate();
