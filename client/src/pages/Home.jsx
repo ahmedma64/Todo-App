@@ -10,7 +10,7 @@ const Home = () => {
   const token = localStorage.getItem('token');
 
   // المسار الأساسي للسيرفر (تأكدي أنه نفس مسار الـ GET)
-  const API_URL = "http://localhost:3001/api/todo";
+  const API_URL = "http://44.203.246.62:3001/api/todo";
 
   // 1. جلب المهام وتحديث الـ Dashboard
   const fetchTodos = async () => {
@@ -76,7 +76,7 @@ const Home = () => {
  const toggleComplete = async (id, currentStatus) => {
     try {
       // التأكد من كتابة المسار بشكل صحيح وبدون أخطاء كتابية
-      const res = await fetch(`http://localhost:3001/api/todo/${id}`, {
+      const res = await fetch(`http://44.203.246.62:3001/api/todo/${id}`, {
         method: "PUT",
         headers: { 
             "Content-Type": "application/json",
