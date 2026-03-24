@@ -1,35 +1,39 @@
+import 'dotenv/config'; // 1. تحميل ملف الـ .env أول شيء
 import express from 'express';
-import cors from 'cors';
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import { authRouter } from './routes/auth.js';
-import { todoRouter } from './routes/todo.js';
+import cors from 'cors';
 
-dotenv.config();
-
+// استيراد الروترات (تأكد من وجود .js في الآخر)
+import { authRouter } from './routes/auth.js'; 
+import todoRouter from './routes/todo.js'; 
 
 const app = express();
-app.use(express.json());
-app.use(cors());
 
-mongoose.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+// 2. تفعيل الـ Middleware الأساسية
+app.use(cors()); // السماح لـ React (المنفذ 3000) بالاتصال بالسيرفر
+app.use(express.json()); // ضروري جداً لقراءة البيانات المرسلة من addTask
+
+// 3. كشاف الأخطاء (Middleware بسيطة لمراقبة الطلبات في الـ CMD)
+app.use((req, res, next) => {
+    console.log(`[${new Date().toLocaleTimeString()}] ${req.method} request to: ${req.url}`);
+    next();
 });
 
-const db = mongoose.connection;
-db.on('connected', () => {
-  console.log('Connected to MongoDB');
-});
-db.on('error', (error) => {
-  console.error('Error connecting to MongoDB:', error);
-});
-
-
+// 4. ربط المسارات (Routes)
 app.use("/api/auth", authRouter);
-app.use("/api", todoRouter);
+app.use("/api/todo", todoRouter);
 
+// 5. الاتصال بقاعدة البيانات وتشغيل السيرفر
+const PORT = process.env.PORT || 3001;
+const MONGO_URI = process.env.MONGO_URI;
 
-app.listen(3001, () => {
-    console.log('Server is running!');
-})
+mongoose.connect(MONGO_URI)
+    .then(() => {
+        console.log("✅ Connected to MongoDB Atlas");
+        app.listen(PORT, () => {
+            console.log(`🚀 Server is running on port: ${PORT}`);
+        });
+    })
+    .catch((err) => {
+        console.error("❌ MongoDB Connection Error:", err);
+    });

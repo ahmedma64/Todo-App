@@ -1,17 +1,24 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const todoSchema = new mongoose.Schema({
-    todo: {
-        type: String,
-        unique: true,
+    title: { 
+        type: String, 
+        required: true 
     },
-    userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: true,
+    deadline: { 
+        type: Date, 
+        required: true 
+    },
+    // التعديل الجوهري هنا: إضافة حقل الحالة
+    completed: { 
+        type: Boolean, 
+        default: false 
+    },
+    userId: { 
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'User', 
+        required: true 
     }
-});
+}, { timestamps: true }); // أضفنا timestamps عشان نعرف وقت إنشاء المهمة تلقائياً
 
-const TodoModel = mongoose.model('todos', todoSchema);
-
-export default TodoModel;
+export default mongoose.model('Todo', todoSchema);
